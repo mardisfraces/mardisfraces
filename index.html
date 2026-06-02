@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MarDisfraces — Disfraces Infantiles</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --blue1: #C2185B;
+  --blue2: #E91E8C;
+  --blue3: #F48FB1;
+  --blue-light: #FCE4EC;
+  --red: #FF1744;
+  --red2: #FF4081;
+  --yellow: #FFD600;
+  --yellow2: #FFAB00;
+  --white: #FFFFFF;
+  --bg: #FFF0F6;
+  --card: #FFFFFF;
+  --text: #3D0026;
+  --text2: #6D4C5E;
+  --green: #00C853;
+  --orange: #FF6D00;
+  --radius: 18px;
+  --shadow: 0 4px 24px rgba(194,24,91,0.13);
+  --shadow2: 0 8px 40px rgba(194,24,91,0.22);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+.hidden{display:none!important;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:7px;height:7px;}
+::-webkit-scrollbar-track{background:#e8eaf6;}
+::-webkit-scrollbar-thumb{background:var(--blue2);border-radius:10px;}
+
+/* ========== NAV ========== */
+nav{
+  background:linear-gradient(100deg,#880E4F 0%,#C2185B 50%,#E91E8C 100%);
+  padding:0 20px; height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;z-index:200;
+  box-shadow:0 4px 20px rgba(13,71,161,0.4);
+}
+.nav-logo img{height:52px;object-fit:contain;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.3));}
+.nav-search{
+  flex:1;max-width:400px;margin:0 16px;
+  display:flex;align-items:center;
+  background:rgba(255,255,255,0.15);
+  border:2px solid rgba(255,255,255,0.3);
+  border-radius:50px;padding:8px 16px;gap:8px;
+}
+.nav-search input{
+  background:none;border:none;outline:none;color:#fff;
+  font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;flex:1;
+}
+.nav-search input::placeholder{color:rgba(255,255,255,0.65);}
+.nav-search-icon{color:rgba(255,255,255,0.7);font-size:16px;}
+.cart-btn{
+  background:var(--yellow);color:var(--text);
+  border:none;border-radius:50px;padding:10px 20px;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;
+  cursor:pointer;position:relative;display:flex;align-items:center;gap:8px;
+  transition:all 0.2s;box-shadow:0 3px 12px rgba(255,214,0,0.4);
+}
+.cart-btn:hover{background:var(--yellow2);transform:translateY(-1px);}
+.cart-badge{
+  position:absolute;top:-7px;right:-7px;
+  background:var(--red);color:#fff;border-radius:50%;
+  width:22px;height:22px;font-size:11px;
+  display:flex;align-items:center;justify-content:center;font-weight:900;
+  border:2px solid #fff;
+}
+
+/* ========== HERO ========== */
+.hero{
+  background:linear-gradient(135deg,#6A0080 0%,#C2185B 35%,#E91E8C 65%,#FF80AB 100%);
+  padding:40px 24px 48px;text-align:center;color:#fff;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-content{position:relative;z-index:1;}
+.hero h1{font-family:'Fredoka One',cursive;font-size:38px;margin-bottom:8px;text-shadow:0 2px 12px rgba(0,0,0,0.2);}
+.hero p{font-size:16px;opacity:0.9;font-weight:600;margin-bottom:20px;}
+.hero-badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.hero-badge{
+  background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.4);
+  color:#fff;border-radius:50px;padding:6px 16px;
+  font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;
+}
+.hero-badge:hover,.hero-badge.active{background:var(--yellow);color:var(--text);border-color:var(--yellow);}
+
+/* ========== SECTION ========== */
+.section{max-width:1200px;margin:0 auto;padding:28px 20px;}
+.section-title{
+  font-family:'Fredoka One',cursive;font-size:22px;color:var(--blue1);
+  margin-bottom:16px;display:flex;align-items:center;gap:8px;
+}
+
+/* ========== CATEGORIES ========== */
+.cat-scroll{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;}
+.cat-scroll::-webkit-scrollbar{height:4px;}
+.cat-card{
+  background:var(--card);border-radius:16px;padding:16px 14px;
+  text-align:center;min-width:100px;cursor:pointer;
+  border:3px solid transparent;transition:all 0.2s;
+  box-shadow:var(--shadow);flex-shrink:0;
+}
+.cat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow2);}
+.cat-card.active{border-color:var(--blue1);background:#FCE4EC;}
+.cat-icon{font-size:30px;margin-bottom:6px;}
+.cat-label{font-size:12px;font-weight:800;color:var(--text);line-height:1.2;}
+
+/* ========== FILTERS ========== */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;align-items:center;}
+.filter-label{font-weight:800;font-size:13px;color:var(--text2);margin-right:4px;}
+.filter-btn{
+  background:var(--card);border:2px solid #E2E8F0;
+  border-radius:50px;padding:6px 16px;
+  font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;
+  color:var(--text2);cursor:pointer;transition:all 0.2s;
+}
+.filter-btn:hover,.filter-btn.active{background:var(--blue1);color:#fff;border-color:var(--blue1);}
+
+/* ========== PRODUCT GRID ========== */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:20px;
+}
+
+/* ========== PRODUCT CARD ========== */
+.product-card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);transition:all 0.25s;
+  border:2px solid transparent;display:flex;flex-direction:column;
+}
+.product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow2);border-color:var(--blue-light);}
+
+/* Carrusel */
+.carousel{position:relative;height:220px;overflow:hidden;background:#FDF0F5;}
+.carousel-imgs{display:flex;height:100%;transition:transform 0.35s ease;}
+.carousel-img{
+  min-width:100%;height:100%;object-fit:cover;
+  flex-shrink:0;
+}
+.carousel-img.placeholder{
+  display:flex;align-items:center;justify-content:center;
+  background:#E8EAF6;min-width:100%;
+}
+.carousel-img.placeholder img{width:80px;opacity:0.25;filter:grayscale(1);}
+.carousel-nav{
+  position:absolute;bottom:8px;left:50%;transform:translateX(-50%);
+  display:flex;gap:5px;
+}
+.carousel-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.5);cursor:pointer;transition:all 0.2s;}
+.carousel-dot.active{background:#fff;transform:scale(1.3);}
+.carousel-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:rgba(0,0,0,0.35);color:#fff;border:none;
+  width:28px;height:28px;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:12px;
+  transition:all 0.2s;
+}
+.carousel-arrow:hover{background:rgba(0,0,0,0.6);}
+.carousel-arrow.prev{left:8px;}
+.carousel-arrow.next{right:8px;}
+
+/* Badges */
+.card-badges{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;gap:4px;}
+.badge{
+  display:inline-block;padding:3px 10px;border-radius:50px;
+  font-size:10px;font-weight:900;letter-spacing:0.5px;
+}
+.badge-new{background:#00C853;color:#fff;}
+.badge-hot{background:#FF6D00;color:#fff;}
+.badge-nostock{background:#9E9E9E;color:#fff;}
+.badge-last{background:#E53935;color:#fff;}
+
+/* Card body */
+.card-body{padding:14px;flex:1;display:flex;flex-direction:column;gap:10px;}
+.card-name{font-family:'Fredoka One',cursive;font-size:17px;color:var(--text);line-height:1.2;}
+.card-desc{font-size:12px;color:var(--text2);line-height:1.4;}
+
+/* Price sections */
+.price-sections{display:flex;flex-direction:column;gap:6px;}
+.price-section{
+  border:2px solid #E2E8F0;border-radius:12px;overflow:hidden;
+}
+.price-section-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 12px;cursor:pointer;
+  background:#F8FAFC;transition:background 0.2s;
+  user-select:none;
+}
+.price-section-header:hover{background:#FDF0F5;}
+.price-section-header.active{background:#FCE4EC;}
+.price-section-title{font-weight:800;font-size:13px;color:#C2185B;display:flex;align-items:center;gap:6px;}
+.price-section-arrow{font-size:11px;color:var(--text2);transition:transform 0.2s;}
+.price-section-arrow.open{transform:rotate(180deg);}
+.price-section-body{
+  padding:10px 12px;background:#fff;
+  border-top:1px solid #E2E8F0;
+  display:none;
+  flex-direction:column;gap:8px;
+}
+.price-section-body.open{display:flex;}
+
+/* Por menor / mayor */
+.price-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.price-select{
+  background:#FFF0F6;border:2px solid #F8BBD9;border-radius:8px;
+  padding:6px 10px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;
+  color:var(--text);cursor:pointer;outline:none;flex:1;min-width:90px;
+}
+.qty-input{
+  width:64px;background:#FFF0F6;border:2px solid #F8BBD9;border-radius:8px;
+  padding:6px 8px;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;
+  color:var(--text);text-align:center;outline:none;
+}
+.price-tag{font-weight:800;font-size:13px;color:#C2185B;white-space:nowrap;}
+
+/* Curva */
+.curva-talles{display:flex;flex-direction:column;gap:4px;margin-bottom:6px;}
+.curva-talle-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:5px 10px;background:#FFF0F6;border-radius:8px;
+  font-size:12px;font-weight:700;color:var(--text2);
+  opacity:0.8;pointer-events:none;
+}
+.curva-total{
+  font-weight:900;font-size:14px;color:var(--blue1);
+  padding:6px 10px;background:#FCE4EC;border-radius:8px;
+  text-align:center;margin-bottom:6px;
+}
+.curva-qty-row{display:flex;align-items:center;gap:10px;}
+.curva-qty-label{font-weight:700;font-size:13px;color:var(--text2);}
+
+/* Aviso mayor */
+.mayor-warning{
+  background:#FFF8E1;border:2px solid #FFD600;border-radius:8px;
+  padding:7px 10px;font-size:12px;font-weight:700;color:#B8860B;
+  display:none;align-items:center;gap:6px;
+}
+.mayor-warning.show{display:flex;}
+
+/* Botón agregar */
+.btn-agregar{
+  background:linear-gradient(135deg,#C2185B,#E91E8C);
+  color:#fff;border:none;border-radius:50px;padding:11px 16px;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;
+  cursor:pointer;transition:all 0.2s;margin-top:auto;
+  box-shadow:0 3px 12px rgba(194,24,91,0.3);
+  width:100%;
+}
+.btn-agregar:hover{background:linear-gradient(135deg,#880E4F,#C2185B);transform:translateY(-1px);box-shadow:0 5px 18px rgba(194,24,91,0.4);}
+.btn-agregar:disabled{background:#B0BEC5;cursor:not-allowed;transform:none;box-shadow:none;}
+
+/* Sin stock overlay */
+.sin-stock-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,0.5);
+  display:flex;align-items:center;justify-content:center;
+  z-index:2;
+}
+.sin-stock-label{
+  background:rgba(0,0,0,0.75);color:#fff;padding:8px 20px;
+  border-radius:50px;font-weight:900;font-size:14px;letter-spacing:1px;
+}
+
+/* ========== CARRITO PANEL ========== */
+.cart-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:300;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+.cart-overlay.open{opacity:1;pointer-events:all;}
+.cart-panel{
+  position:fixed;top:0;right:0;width:100%;max-width:460px;height:100vh;
+  background:#fff;z-index:301;
+  transform:translateX(100%);transition:transform 0.35s ease;
+  display:flex;flex-direction:column;
+  box-shadow:-8px 0 40px rgba(0,0,0,0.2);
+}
+.cart-panel.open{transform:translateX(0);}
+.cart-header{
+  background:linear-gradient(100deg,#880E4F,#C2185B);
+  padding:18px 20px;color:#fff;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.cart-header h2{font-family:'Fredoka One',cursive;font-size:22px;}
+.cart-close{
+  background:rgba(255,255,255,0.2);border:none;color:#fff;
+  width:36px;height:36px;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:18px;
+  transition:all 0.2s;
+}
+.cart-close:hover{background:rgba(255,255,255,0.35);}
+.cart-body{flex:1;overflow-y:auto;padding:16px;}
+.cart-empty{
+  text-align:center;padding:60px 20px;color:var(--text2);
+}
+.cart-empty-icon{font-size:60px;margin-bottom:16px;}
+.cart-empty p{font-weight:700;font-size:16px;}
+
+/* Cart item */
+.cart-item{
+  background:#F8FAFC;border-radius:12px;padding:12px;
+  margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;
+  border:1px solid #E2E8F0;
+}
+.cart-item-info{flex:1;}
+.cart-item-name{font-weight:800;font-size:14px;color:var(--text);}
+.cart-item-detail{font-size:12px;color:var(--text2);margin-top:2px;}
+.cart-item-price{font-weight:900;font-size:14px;color:var(--blue1);margin-top:4px;}
+.cart-item-price.menor{color:#2196F3;}
+.cart-item-price.mayor{color:#C2185B;}
+.cart-item-price.curva{color:#7B1FA2;}
+.cart-item-remove{
+  background:none;border:none;color:#EF5350;cursor:pointer;
+  font-size:18px;line-height:1;padding:2px;
+  transition:transform 0.2s;
+}
+.cart-item-remove:hover{transform:scale(1.2);}
+
+/* Precio info en carrito */
+.cart-price-info{
+  background:#FCE4EC;border-radius:12px;padding:12px 14px;
+  margin-bottom:12px;
+}
+.cart-price-info p{font-size:12px;font-weight:700;color:var(--blue1);margin-bottom:4px;}
+.cart-price-type{
+  display:inline-block;padding:4px 12px;border-radius:50px;
+  font-weight:900;font-size:13px;
+}
+.cart-price-type.menor{background:#E3F2FD;color:#C2185B;}
+.cart-price-type.mayor{background:#F8BBD9;color:#880E4F;}
+.cart-price-type.mixto{background:#F3E5F5;color:#7B1FA2;}
+
+.cart-footer{padding:16px;border-top:2px solid #E2E8F0;flex-shrink:0;background:#fff;}
+.cart-total{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:12px;
+}
+.cart-total-label{font-weight:800;font-size:15px;color:var(--text);}
+.cart-total-value{font-family:'Fredoka One',cursive;font-size:22px;color:var(--blue1);}
+.btn-whatsapp{
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  color:#fff;border:none;border-radius:50px;padding:14px;
+  font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;
+  cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:all 0.2s;box-shadow:0 4px 16px rgba(37,211,102,0.4);
+}
+.btn-whatsapp:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(37,211,102,0.5);}
+.btn-vaciar{
+  background:none;border:2px solid #EF5350;color:#EF5350;
+  border-radius:50px;padding:8px 20px;width:100%;margin-bottom:10px;
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;cursor:pointer;
+  transition:all 0.2s;
+}
+.btn-vaciar:hover{background:#FFEBEE;}
+
+/* ========== MODAL CHECKOUT ========== */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:400;
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity 0.3s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{
+  background:#fff;border-radius:24px;width:100%;max-width:480px;
+  max-height:90vh;overflow-y:auto;
+  transform:scale(0.9);transition:transform 0.3s;
+}
+.modal-overlay.open .modal{transform:scale(1);}
+.modal-header{
+  background:linear-gradient(100deg,#880E4F,#C2185B);
+  padding:20px 24px;border-radius:24px 24px 0 0;
+  display:flex;align-items:center;justify-content:space-between;
+  color:#fff;
+}
+.modal-header h2{font-family:'Fredoka One',cursive;font-size:20px;}
+.modal-close{
+  background:rgba(255,255,255,0.2);border:none;color:#fff;
+  width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px;
+  transition:all 0.2s;
+}
+.modal-close:hover{background:rgba(255,255,255,0.35);}
+.modal-body{padding:20px 24px;}
+.form-section-title{
+  font-family:'Fredoka One',cursive;font-size:16px;color:var(--blue1);
+  margin:16px 0 10px;display:flex;align-items:center;gap:6px;
+}
+.form-group{margin-bottom:12px;}
+.form-group label{display:block;font-weight:800;font-size:13px;color:var(--text);margin-bottom:5px;}
+.form-group input,.form-group select{
+  width:100%;background:#FFF0F6;border:2px solid #F8BBD9;border-radius:10px;
+  padding:10px 14px;font-family:'Nunito',sans-serif;font-size:14px;font-weight:600;
+  color:var(--text);outline:none;transition:border-color 0.2s;
+}
+.form-group input:focus,.form-group select:focus{border-color:var(--blue1);}
+.form-row{display:flex;gap:12px;}
+.form-row .form-group{flex:1;}
+
+/* Entrega radio */
+.entrega-options{display:flex;gap:10px;margin-bottom:4px;}
+.entrega-option{
+  flex:1;border:2px solid #E2E8F0;border-radius:12px;padding:12px;
+  cursor:pointer;transition:all 0.2s;text-align:center;
+}
+.entrega-option.active{border-color:var(--blue1);background:#FCE4EC;}
+.entrega-option input{display:none;}
+.entrega-option-icon{font-size:24px;margin-bottom:4px;}
+.entrega-option-label{font-weight:800;font-size:13px;color:var(--text);}
+
+/* Local info */
+.local-info{
+  background:#E8F5E9;border:2px solid #A5D6A7;border-radius:12px;
+  padding:14px;margin-top:8px;
+}
+.local-info p{font-size:13px;font-weight:700;color:#2E7D32;margin-bottom:8px;}
+.btn-maps{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#4CAF50;color:#fff;border:none;border-radius:50px;
+  padding:8px 16px;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;
+  cursor:pointer;text-decoration:none;transition:all 0.2s;
+}
+.btn-maps:hover{background:#388E3C;}
+
+.btn-enviar-wsp{
+  background:linear-gradient(135deg,#25D366,#128C7E);
+  color:#fff;border:none;border-radius:50px;padding:14px;
+  font-family:'Nunito',sans-serif;font-weight:900;font-size:15px;
+  cursor:pointer;width:100%;margin-top:16px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:all 0.2s;box-shadow:0 4px 16px rgba(37,211,102,0.4);
+}
+.btn-enviar-wsp:hover{transform:translateY(-2px);}
+
+/* ========== FLOATING WA ========== */
+.float-wa{
+  position:fixed;bottom:24px;right:24px;z-index:150;
+  background:#25D366;color:#fff;border:none;
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;cursor:pointer;
+  box-shadow:0 4px 20px rgba(37,211,102,0.5);
+  transition:all 0.2s;
+}
+.float-wa:hover{transform:scale(1.1);box-shadow:0 6px 28px rgba(37,211,102,0.6);}
+
+/* ========== FOOTER ========== */
+footer{
+  background:linear-gradient(100deg,#880E4F,#C2185B);
+  color:rgba(255,255,255,0.85);
+  padding:32px 24px;margin-top:40px;text-align:center;
+}
+footer .footer-logo{font-family:'Fredoka One',cursive;font-size:22px;color:#fff;margin-bottom:8px;}
+footer p{font-size:13px;font-weight:600;}
+footer .footer-horario{
+  display:inline-block;background:var(--yellow);color:var(--text);
+  border-radius:50px;padding:5px 16px;font-weight:800;font-size:13px;margin-top:10px;
+}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:#C2185B;color:#fff;padding:12px 24px;border-radius:50px;
+  font-weight:800;font-size:14px;z-index:500;opacity:0;transition:all 0.3s;pointer-events:none;
+  white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* No results */
+.no-results{
+  text-align:center;padding:48px 20px;color:var(--text2);
+  grid-column:1/-1;
+}
+.no-results-icon{font-size:48px;margin-bottom:12px;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img id="logoImg" src="" alt="MarDisfraces"/>
+  </div>
+  <div class="nav-search">
+    <span class="nav-search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Buscar disfraces... (Spiderman, Elsa...)"/>
+  </div>
+  <button class="cart-btn" onclick="toggleCart()">
+    🛒 Carrito
+    <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>✨ ¡El disfraz perfecto te espera! ✨</h1>
+    <p>Disfraces infantiles de calidad • Precios por menor, mayor y curva</p>
+    <div class="hero-badges" id="heroBadges"></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="section">
+  <div class="section-title">🎭 Categorías</div>
+  <div class="cat-scroll" id="catScroll"></div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="section" style="padding-top:0">
+  <div class="filter-bar" id="filterBar">
+    <span class="filter-label">Filtrar:</span>
+  </div>
+  <div class="product-grid" id="productGrid">
+    <div class="no-results">
+      <div class="no-results-icon">⏳</div>
+      <p>Cargando productos...</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🎭 MarDisfraces</div>
+  <p>Bartolomé Mitre 2757 · Galería Feria del Once · 1er piso, local 62</p>
+  <div class="footer-horario">🕘 Lunes a Sábados · 9:00 a 17:00hs</div>
+</footer>
+
+<!-- FLOATING WA -->
+<button class="float-wa" onclick="openCheckout()" title="Consultar por WhatsApp">💬</button>
+
+<!-- CART PANEL -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel" id="cartPanel">
+  <div class="cart-header">
+    <h2>🛒 Tu consulta</h2>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-price-info" id="cartPriceInfo"></div>
+    <div class="cart-total">
+      <span class="cart-total-label">Total estimado:</span>
+      <span class="cart-total-value" id="cartTotalVal">$0</span>
+    </div>
+    <button class="btn-vaciar" onclick="vaciarCarrito()">🗑️ Vaciar carrito</button>
+    <button class="btn-whatsapp" onclick="openCheckout()">
+      <span>💬</span> Enviar consulta por WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- MODAL CHECKOUT -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>📋 Datos para tu consulta</h2>
+      <button class="modal-close" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-section-title">👤 Datos personales</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nombre completo *</label>
+          <input type="text" id="fNombre" placeholder="Juan Pérez"/>
+        </div>
+        <div class="form-group">
+          <label>DNI *</label>
+          <input type="text" id="fDni" placeholder="12345678"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Teléfono *</label>
+          <input type="tel" id="fTel" placeholder="11 1234-5678"/>
+        </div>
+      </div>
+
+      <div class="form-section-title">📦 Tipo de entrega</div>
+      <div class="entrega-options">
+        <label class="entrega-option active" id="optRetiro" onclick="setEntrega('retiro')">
+          <input type="radio" name="entrega" value="retiro" checked/>
+          <div class="entrega-option-icon">🏪</div>
+          <div class="entrega-option-label">Retiro en local</div>
+        </label>
+        <label class="entrega-option" id="optEnvio" onclick="setEntrega('envio')">
+          <input type="radio" name="entrega" value="envio"/>
+          <div class="entrega-option-icon">🚚</div>
+          <div class="entrega-option-label">Envío a domicilio</div>
+        </label>
+      </div>
+
+      <!-- Retiro info -->
+      <div id="retiroInfo" class="local-info">
+        <p>📍 Bartolomé Mitre 2757, Galería Feria del Once, 1er piso, local 62<br>
+        🕘 Lunes a Sábados · 9:00 a 17:00hs</p>
+        <a class="btn-maps" href="https://maps.google.com/?q=Bartolome+Mitre+2757+Buenos+Aires" target="_blank">
+          🗺️ Ver en Google Maps
+        </a>
+      </div>
+
+      <!-- Envío form -->
+      <div id="envioForm" style="display:none">
+        <div class="form-group" style="margin-top:10px">
+          <label>Dirección *</label>
+          <input type="text" id="fDireccion" placeholder="Av. Corrientes 1234"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Localidad *</label>
+            <input type="text" id="fLocalidad" placeholder="CABA"/>
+          </div>
+          <div class="form-group">
+            <label>Provincia *</label>
+            <input type="text" id="fProvincia" placeholder="Buenos Aires"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Código Postal *</label>
+            <input type="text" id="fCp" placeholder="1000"/>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-enviar-wsp" onclick="enviarWhatsApp()">
+        💬 Enviar consulta por WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// =====================
+// CONFIG
+// =====================
+const WA_NUMBER = '5491123864033';
+const MAPS_LINK = 'https://maps.google.com/?q=Bartolome+Mitre+2757+Buenos+Aires';
+const PRECIO_MAYOR_MIN = 6;
+
+// SHEET ID — reemplazar con el ID real
+const SHEET_ID = '1oay6oFdwaOlL8HhVx1ppf-DOEQSvVIJkVcY9jLzNk-w';
+const SHEET_PRODUCTOS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=productos`;
+const SHEET_CATEGORIAS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=categorias`;
+const SHEET_CONFIG_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=config`;
+
+// =====================
+// DEMO DATA (se reemplaza con Sheet)
+// =====================
+const DEMO_CATEGORIAS = [
+  {id:'todos', nombre:'todos', etiqueta:'Todos', emoji:'🎭', orden:0},
+  {id:'CAT01', nombre:'heroes', etiqueta:'Héroes', emoji:'🦸', orden:1},
+  {id:'CAT02', nombre:'princesas', etiqueta:'Princesas', emoji:'👸', orden:2},
+  {id:'CAT03', nombre:'navidad', etiqueta:'Navidad', emoji:'🎄', orden:3},
+  {id:'CAT04', nombre:'halloween', etiqueta:'Halloween', emoji:'🎃', orden:4},
+  {id:'CAT05', nombre:'fiestas_patrias', etiqueta:'Fiestas Patrias', emoji:'🇦🇷', orden:5},
+];
+
+const DEMO_PRODUCTOS = [
+  {
+    id:'P001', nombre:'Spiderman Deluxe', categoria:'heroes',
+    descripcion:'Incluye antifaz y guantes con lanzaredes.',
+    imagenes:[], talles:['2','4','6','8','10'],
+    precio_menor:8500, precio_mayor:7000, precio_curva:38000,
+    stock:'disponible', destacado:'SI', novedad:'SI'
+  },
+  {
+    id:'P002', nombre:'Elsa Frozen', categoria:'princesas',
+    descripcion:'Vestido con capa incluida y corona.',
+    imagenes:[], talles:['2','4','6','8'],
+    precio_menor:9200, precio_mayor:7800, precio_curva:34000,
+    stock:'disponible', destacado:'SI', novedad:'NO'
+  },
+  {
+    id:'P003', nombre:'Hulk Musculoso', categoria:'heroes',
+    descripcion:'Disfraz con músculos rellenos. ¡El más fuerte del barrio!',
+    imagenes:[], talles:['2','4','6','8'],
+    precio_menor:8800, precio_mayor:7200, precio_curva:31000,
+    stock:'disponible', destacado:'NO', novedad:'NO'
+  },
+  {
+    id:'P004', nombre:'Santa Claus', categoria:'navidad',
+    descripcion:'Gorro, barba y cinturón incluidos.',
+    imagenes:[], talles:['4','6','8','10','12'],
+    precio_menor:7500, precio_mayor:6500, precio_curva:35000,
+    stock:'ultimas', destacado:'NO', novedad:'NO'
+  },
+  {
+    id:'P005', nombre:'Bruja Halloween', categoria:'halloween',
+    descripcion:'Con sombrero puntiagudo y escoba.',
+    imagenes:[], talles:['4','6','8'],
+    precio_menor:7000, precio_mayor:5800, precio_curva:20000,
+    stock:'sinstock', destacado:'NO', novedad:'NO'
+  },
+  {
+    id:'P006', nombre:'Soldado Belgrano', categoria:'fiestas_patrias',
+    descripcion:'',
+    imagenes:[], talles:['4','6','8','10'],
+    precio_menor:8000, precio_mayor:6800, precio_curva:29000,
+    stock:'disponible', destacado:'NO', novedad:'SI'
+  },
+  {
+    id:'P007', nombre:'Batman', categoria:'heroes',
+    descripcion:'Capa, antifaz y cinturón incluidos.',
+    imagenes:[], talles:['2','4','6','8','10'],
+    precio_menor:8500, precio_mayor:7000, precio_curva:38000,
+    stock:'disponible', destacado:'SI', novedad:'NO'
+  },
+  {
+    id:'P008', nombre:'Rapunzel', categoria:'princesas',
+    descripcion:'Vestido con peluca larga incluida.',
+    imagenes:[], talles:['4','6','8'],
+    precio_menor:9500, precio_mayor:8000, precio_curva:27000,
+    stock:'disponible', destacado:'NO', novedad:'SI'
+  },
+];
+
+// =====================
+// STATE
+// =====================
+let productos = [];
+let categorias = [];
+let carrito = [];
+let filtroCategoria = 'todos';
+let filtroNombre = '';
+let entregaTipo = 'retiro';
+
+// =====================
+// CARGAR DATOS
+// =====================
+async function cargarDatos() {
+  if (SHEET_ID === 'TU_SHEET_ID_AQUI') {
+    productos = DEMO_PRODUCTOS;
+    categorias = DEMO_CATEGORIAS;
+    renderAll();
+    return;
+  }
+  try {
+    const [pRes, cRes] = await Promise.all([
+      fetch(SHEET_PRODUCTOS_URL),
+      fetch(SHEET_CATEGORIAS_URL)
+    ]);
+    const pText = await pRes.text();
+    const cText = await cRes.text();
+    productos = parseCSV(pText, ['id','nombre','categoria','descripcion','imagenes','talles','precio_menor','precio_mayor','precio_curva','stock','destacado','novedad']);
+    categorias = [{id:'todos',nombre:'todos',etiqueta:'Todos',emoji:'🎭',orden:0},
+      ...parseCSV(cText, ['id','nombre','etiqueta','emoji','orden'])];
+    productos.forEach(p => {
+      p.talles = p.talles ? p.talles.split(',').map(t=>t.trim()) : [];
+      p.imagenes = p.imagenes ? p.imagenes.split(',').map(i=>i.trim()).filter(Boolean) : [];
+      p.precio_menor = parseFloat(p.precio_menor)||0;
+      p.precio_mayor = parseFloat(p.precio_mayor)||0;
+      p.precio_curva = parseFloat(p.precio_curva)||0;
+    });
+    renderAll();
+  } catch(e) {
+    console.error(e);
+    productos = DEMO_PRODUCTOS;
+    categorias = DEMO_CATEGORIAS;
+    renderAll();
+  }
+}
+
+function parseCSV(text, cols) {
+  const lines = text.trim().split('\n').slice(1);
+  return lines.map(line => {
+    const vals = [];
+    let cur = '', inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') { inQ = !inQ; }
+      else if (ch === ',' && !inQ) { vals.push(cur.trim()); cur = ''; }
+      else { cur += ch; }
+    }
+    vals.push(cur.trim());
+    const obj = {};
+    cols.forEach((c,i) => obj[c] = (vals[i]||'').replace(/^"|"$/g,'').trim());
+    return obj;
+  }).filter(r => r.id && r.id !== '');
+}
+
+// =====================
+// RENDER
+// =====================
+function renderAll() {
+  renderHeroBadges();
+  renderCategories();
+  renderFilters();
+  renderProducts();
+}
+
+function renderHeroBadges() {
+  const cont = document.getElementById('heroBadges');
+  cont.innerHTML = categorias.filter(c=>c.nombre!=='todos').map(c=>
+    `<span class="hero-badge" onclick="setCategoria('${c.nombre}')">${c.emoji} ${c.etiqueta}</span>`
+  ).join('');
+}
+
+function renderCategories() {
+  const cont = document.getElementById('catScroll');
+  cont.innerHTML = categorias.map(c=>
+    `<div class="cat-card ${filtroCategoria===c.nombre?'active':''}" onclick="setCategoria('${c.nombre}')">
+      <div class="cat-icon">${c.emoji}</div>
+      <div class="cat-label">${c.etiqueta}</div>
+    </div>`
+  ).join('');
+}
+
+function renderFilters() {
+  const bar = document.getElementById('filterBar');
+  const uniqueNames = [...new Set(productos.map(p=>p.nombre))].sort();
+  bar.innerHTML = `<span class="filter-label">Filtrar:</span>
+    <button class="filter-btn ${!filtroNombre?'active':''}" onclick="setFiltroNombre('')">Todos</button>
+    ${uniqueNames.map(n=>`<button class="filter-btn ${filtroNombre===n?'active':''}" onclick="setFiltroNombre('${n}')">${n}</button>`).join('')}`;
+}
+
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  let filtered = productos;
+  if (filtroCategoria !== 'todos') filtered = filtered.filter(p=>p.categoria===filtroCategoria);
+  if (filtroNombre) filtered = filtered.filter(p=>p.nombre.toLowerCase().includes(filtroNombre.toLowerCase()));
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  if (search) filtered = filtered.filter(p=>p.nombre.toLowerCase().includes(search)||p.descripcion.toLowerCase().includes(search));
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="no-results"><div class="no-results-icon">🔍</div><p>No encontramos disfraces con ese filtro.</p></div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(p => renderProductCard(p)).join('');
+}
+
+function renderProductCard(p) {
+  const sinStock = p.stock === 'sinstock';
+  const badges = [];
+  if (p.novedad==='SI') badges.push('<span class="badge badge-new">NOVEDAD</span>');
+  if (p.destacado==='SI') badges.push('<span class="badge badge-hot">⭐ DESTACADO</span>');
+  if (p.stock==='sinstock') badges.push('<span class="badge badge-nostock">SIN STOCK</span>');
+  if (p.stock==='ultimas') badges.push('<span class="badge badge-last">¡ÚLTIMAS UNIDADES!</span>');
+
+  // Carrusel
+  let carouselHTML = '';
+  if (p.imagenes && p.imagenes.length > 0) {
+    const imgs = p.imagenes.map((imgId,i) => {
+      const src = imgId.startsWith('http') ? imgId : `https://drive.google.com/thumbnail?id=${imgId}&sz=w400`;
+      return `<img class="carousel-img ${sinStock?'sin-stock-img':''}" src="${src}" alt="${p.nombre}" style="${sinStock?'filter:grayscale(1) opacity(0.5)':''}"/>`;
+    }).join('');
+    const dots = p.imagenes.length > 1 ? `<div class="carousel-nav">${p.imagenes.map((_,i)=>`<div class="carousel-dot ${i===0?'active':''}" onclick="goSlide('${p.id}',${i})"></div>`).join('')}</div>` : '';
+    const arrows = p.imagenes.length > 1 ? `<button class="carousel-arrow prev" onclick="prevSlide('${p.id}')">‹</button><button class="carousel-arrow next" onclick="nextSlide('${p.id}')">›</button>` : '';
+    carouselHTML = `<div class="carousel" id="car-${p.id}">
+      <div class="carousel-imgs" id="imgs-${p.id}">${imgs}</div>
+      ${arrows}${dots}
+      ${sinStock?'<div class="sin-stock-overlay"><span class="sin-stock-label">SIN STOCK</span></div>':''}
+      <div class="card-badges">${badges.join('')}</div>
+    </div>`;
+  } else {
+    carouselHTML = `<div class="carousel" id="car-${p.id}" style="background:#FDF0F5;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;">
+      <span style="font-size:48px;opacity:${sinStock?0.3:0.5}">🎭</span>
+      <span style="font-size:11px;font-weight:700;color:#9E9E9E;">Sin imagen</span>
+      ${sinStock?'<div class="sin-stock-overlay"><span class="sin-stock-label">SIN STOCK</span></div>':''}
+      <div class="card-badges">${badges.join('')}</div>
+    </div>`;
+  }
+
+  const talles = p.talles || [];
+
+  // Por menor
+  const menorHTML = `
+    <div class="price-section">
+      <div class="price-section-header" onclick="toggleSection('menor-${p.id}')">
+        <span class="price-section-title">🏷️ Por menor</span>
+        <span class="price-section-arrow" id="arr-menor-${p.id}">▼</span>
+      </div>
+      <div class="price-section-body" id="menor-${p.id}">
+        <div class="price-row">
+          <select class="price-select" id="talle-menor-${p.id}">
+            <option value="">Seleccionar talle</option>
+            ${talles.map(t=>`<option value="${t}">Talle ${t}</option>`).join('')}
+          </select>
+          <input class="qty-input" type="number" id="qty-menor-${p.id}" min="1" value="1" placeholder="Cant."/>
+          <span class="price-tag">$${fmt(p.precio_menor)}</span>
+        </div>
+        <div class="mayor-warning" id="warn-menor-${p.id}">⚠️ Precio por menor: menos de ${PRECIO_MAYOR_MIN} unidades en total</div>
+      </div>
+    </div>`;
+
+  // Por mayor
+  const mayorHTML = `
+    <div class="price-section">
+      <div class="price-section-header" onclick="toggleSection('mayor-${p.id}')">
+        <span class="price-section-title">📦 Por mayor <small style="font-size:10px;font-weight:600;color:#AB47BC;">(llevando 6 o más unidades en total)</small></span>
+        <span class="price-section-arrow" id="arr-mayor-${p.id}">▼</span>
+      </div>
+      <div class="price-section-body" id="mayor-${p.id}">
+        <div class="price-row">
+          <select class="price-select" id="talle-mayor-${p.id}">
+            <option value="">Seleccionar talle</option>
+            ${talles.map(t=>`<option value="${t}">Talle ${t}</option>`).join('')}
+          </select>
+          <input class="qty-input" type="number" id="qty-mayor-${p.id}" min="1" value="1" placeholder="Cant."/>
+          <span class="price-tag">$${fmt(p.precio_mayor)}</span>
+        </div>
+        <div class="mayor-warning" id="warn-mayor-${p.id}">⚠️ Te faltan unidades para llegar a precio por mayor (mínimo 6 en total)</div>
+      </div>
+    </div>`;
+
+  // Por curva
+  const curvaRows = talles.map(t=>`
+    <div class="curva-talle-row">
+      <span>Talle ${t}</span>
+      <span>$${fmt(p.precio_menor)}</span>
+    </div>`).join('');
+  const curvaHTML = `
+    <div class="price-section">
+      <div class="price-section-header" onclick="toggleSection('curva-${p.id}')">
+        <span class="price-section-title">🌟 Por curva <small style="font-size:10px;font-weight:600;color:#7B1FA2;">(todos los talles)</small></span>
+        <span class="price-section-arrow" id="arr-curva-${p.id}">▼</span>
+      </div>
+      <div class="price-section-body" id="curva-${p.id}">
+        <div class="curva-talles">${curvaRows}</div>
+        <div class="curva-total">Total curva: $${fmt(p.precio_curva)} · ${talles.length} talles</div>
+        <div class="curva-qty-row">
+          <span class="curva-qty-label">Cantidad de curvas:</span>
+          <input class="qty-input" type="number" id="qty-curva-${p.id}" min="1" value="1"/>
+          <span class="price-tag" id="curva-total-${p.id}">$${fmt(p.precio_curva)}</span>
+        </div>
+      </div>
+    </div>`;
+
+  const desc = p.descripcion ? `<div class="card-desc">${p.descripcion}</div>` : '';
+
+  return `<div class="product-card" id="card-${p.id}">
+    <div style="position:relative;">${carouselHTML}</div>
+    <div class="card-body">
+      <div class="card-name">${p.nombre}</div>
+      ${desc}
+      <div class="price-sections">
+        ${menorHTML}
+        ${mayorHTML}
+        ${curvaHTML}
+      </div>
+      <button class="btn-agregar" ${sinStock?'disabled':''} onclick="agregarAlCarrito('${p.id}')">
+        ${sinStock?'❌ Sin stock':'🛍️ Agregar para consultar disponibilidad'}
+      </button>
+    </div>
+  </div>`;
+}
+
+// =====================
+// CARRUSEL
+// =====================
+const slideIndex = {};
+function getSlide(id) { return slideIndex[id] || 0; }
+function goSlide(id, i) {
+  const p = productos.find(p=>p.id===id);
+  if (!p) return;
+  const max = p.imagenes.length;
+  slideIndex[id] = (i + max) % max;
+  applySlide(id, max);
+}
+function prevSlide(id) { const p=productos.find(p=>p.id===id); goSlide(id, getSlide(id)-1); }
+function nextSlide(id) { const p=productos.find(p=>p.id===id); goSlide(id, getSlide(id)+1); }
+function applySlide(id, max) {
+  const imgs = document.getElementById(`imgs-${id}`);
+  if (imgs) imgs.style.transform = `translateX(-${getSlide(id)*100}%)`;
+  document.querySelectorAll(`#car-${id} .carousel-dot`).forEach((d,i) => {
+    d.classList.toggle('active', i===getSlide(id));
+  });
+}
+
+// =====================
+// SECTIONS TOGGLE
+// =====================
+function toggleSection(id) {
+  const body = document.getElementById(id);
+  const arrow = document.getElementById('arr-'+id);
+  if (!body) return;
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  if (arrow) arrow.classList.toggle('open', !isOpen);
+  // Update curva total on open
+  if (!isOpen && id.startsWith('curva-')) {
+    const pid = id.replace('curva-','');
+    updateCurvaTotal(pid);
+  }
+}
+
+function updateCurvaTotal(pid) {
+  const p = productos.find(p=>p.id===pid);
+  if (!p) return;
+  const qtyEl = document.getElementById(`qty-curva-${pid}`);
+  const totalEl = document.getElementById(`curva-total-${pid}`);
+  if (!qtyEl||!totalEl) return;
+  qtyEl.oninput = () => {
+    const q = parseInt(qtyEl.value)||1;
+    totalEl.textContent = `$${fmt(p.precio_curva * q)}`;
+  };
+}
+
+// =====================
+// FILTROS
+// =====================
+function setCategoria(cat) {
+  filtroCategoria = cat;
+  renderCategories();
+  renderProducts();
+}
+function setFiltroNombre(nombre) {
+  filtroNombre = nombre;
+  renderFilters();
+  renderProducts();
+}
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('searchInput').addEventListener('input', () => renderProducts());
+});
+
+// =====================
+// CARRITO LÓGICA
+// =====================
+function calcTotalUnidades() {
+  let total = 0;
+  carrito.forEach(item => {
+    if (item.tipo === 'curva') {
+      total += item.cantidad * (item.tallesCount || 1);
+    } else {
+      total += item.cantidad;
+    }
+  });
+  return total;
+}
+
+function calcPrecioTipo() {
+  const total = calcTotalUnidades();
+  const hasCurva = carrito.some(i=>i.tipo==='curva');
+  if (hasCurva || total >= PRECIO_MAYOR_MIN) return 'mayor';
+  return 'menor';
+}
+
+function agregarAlCarrito(pid) {
+  const p = productos.find(p=>p.id===pid);
+  if (!p) return;
+
+  // Detectar qué sección está abierta
+  const secciones = ['menor','mayor','curva'];
+  let seccionActiva = null;
+  for (const s of secciones) {
+    const el = document.getElementById(`${s}-${pid}`);
+    if (el && el.classList.contains('open')) { seccionActiva = s; break; }
+  }
+  if (!seccionActiva) {
+    showToast('⚠️ Abrí una sección (menor/mayor/curva) para agregar');
+    return;
+  }
+
+  if (seccionActiva === 'curva') {
+    const qty = parseInt(document.getElementById(`qty-curva-${pid}`)?.value)||1;
+    const item = {
+      pid, nombre: p.nombre, tipo:'curva',
+      talle:'Curva completa ('+p.talles.join(', ')+')',
+      cantidad: qty, tallesCount: p.talles.length,
+      precio: p.precio_curva * qty,
+      precioUnit: p.precio_curva
+    };
+    pushCarrito(item);
+  } else {
+    const talleEl = document.getElementById(`talle-${seccionActiva}-${pid}`);
+    const qtyEl = document.getElementById(`qty-${seccionActiva}-${pid}`);
+    if (!talleEl?.value) { showToast('⚠️ Seleccioná un talle'); return; }
+    const qty = parseInt(qtyEl?.value)||1;
+    if (qty < 1) { showToast('⚠️ La cantidad debe ser al menos 1'); return; }
+
+    const item = {
+      pid, nombre: p.nombre, tipo: seccionActiva,
+      talle: 'Talle '+talleEl.value,
+      cantidad: qty,
+      precio: (seccionActiva==='mayor'?p.precio_mayor:p.precio_menor) * qty,
+      precioUnit: seccionActiva==='mayor'?p.precio_mayor:p.precio_menor
+    };
+    pushCarrito(item);
+  }
+
+  recalcCarrito();
+  showToast('✅ Agregado al carrito');
+  updateCartBadge();
+  renderCarrito();
+}
+
+function pushCarrito(item) {
+  item.id = Date.now() + Math.random();
+  carrito.push(item);
+}
+
+function recalcCarrito() {
+  const tipo = calcPrecioTipo();
+  carrito.forEach(item => {
+    if (item.tipo === 'curva') return;
+    const p = productos.find(p=>p.id===item.pid);
+    if (!p) return;
+    item.tipo = tipo;
+    item.precioUnit = tipo==='mayor' ? p.precio_mayor : p.precio_menor;
+    item.precio = item.precioUnit * item.cantidad;
+  });
+}
+
+function vaciarCarrito() {
+  carrito = [];
+  updateCartBadge();
+  renderCarrito();
+}
+
+function quitarItem(id) {
+  carrito = carrito.filter(i=>i.id!==id);
+  recalcCarrito();
+  updateCartBadge();
+  renderCarrito();
+}
+
+function updateCartBadge() {
+  const badge = document.getElementById('cartBadge');
+  const count = carrito.reduce((a,i)=>a+i.cantidad,0);
+  badge.textContent = count;
+  badge.style.display = count > 0 ? 'flex' : 'none';
+}
+
+function renderCarrito() {
+  const body = document.getElementById('cartBody');
+  const footer = document.getElementById('cartFooter');
+  const priceInfo = document.getElementById('cartPriceInfo');
+  const totalVal = document.getElementById('cartTotalVal');
+
+  if (!carrito.length) {
+    body.innerHTML = `<div class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>Tu carrito está vacío</p>
+      <p style="margin-top:8px;font-size:13px;">Agregá disfraces para consultar disponibilidad</p>
+    </div>`;
+    footer.style.display = 'none';
+    return;
+  }
+
+  body.innerHTML = carrito.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.nombre}</div>
+        <div class="cart-item-detail">${item.talle} · x${item.cantidad} · 
+          <strong>${item.tipo==='curva'?'Por curva':item.tipo==='mayor'?'Por mayor':'Por menor'}</strong>
+        </div>
+        <div class="cart-item-price ${item.tipo}">$${fmt(item.precio)}</div>
+      </div>
+      <button class="cart-item-remove" onclick="quitarItem(${item.id})">🗑</button>
+    </div>
+  `).join('');
+
+  const tipo = calcPrecioTipo();
+  const hasCurva = carrito.some(i=>i.tipo==='curva');
+  const total = calcTotalUnidades();
+
+  let tipoLabel = '';
+  if (hasCurva && total > (carrito.filter(i=>i.tipo==='curva').reduce((a,i)=>a+i.cantidad*i.tallesCount,0))) {
+    tipoLabel = `<span class="cart-price-type mixto">Curva + Por mayor</span>`;
+  } else if (tipo === 'mayor') {
+    tipoLabel = `<span class="cart-price-type mayor">Precio por mayor activo ✓</span>`;
+  } else {
+    tipoLabel = `<span class="cart-price-type menor">Precio por menor (${PRECIO_MAYOR_MIN - total} unidad${PRECIO_MAYOR_MIN-total!==1?'es':''} más para mayor)</span>`;
+  }
+
+  priceInfo.innerHTML = `<p>Tipo de precio aplicado:</p>${tipoLabel}`;
+
+  const totalPrecio = carrito.reduce((a,i)=>a+i.precio,0);
+  totalVal.textContent = `$${fmt(totalPrecio)}`;
+  footer.style.display = 'block';
+}
+
+// =====================
+// CART TOGGLE
+// =====================
+function toggleCart() {
+  const overlay = document.getElementById('cartOverlay');
+  const panel = document.getElementById('cartPanel');
+  const isOpen = panel.classList.contains('open');
+  overlay.classList.toggle('open', !isOpen);
+  panel.classList.toggle('open', !isOpen);
+  if (!isOpen) renderCarrito();
+}
+
+// =====================
+// CHECKOUT
+// =====================
+function openCheckout() {
+  if (!carrito.length) { showToast('⚠️ Tu carrito está vacío'); return; }
+  document.getElementById('cartPanel').classList.remove('open');
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeCheckout() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function setEntrega(tipo) {
+  entregaTipo = tipo;
+  document.getElementById('optRetiro').classList.toggle('active', tipo==='retiro');
+  document.getElementById('optEnvio').classList.toggle('active', tipo==='envio');
+  document.getElementById('retiroInfo').style.display = tipo==='retiro' ? 'block' : 'none';
+  document.getElementById('envioForm').style.display = tipo==='envio' ? 'block' : 'none';
+}
+
+function enviarWhatsApp() {
+  const nombre = document.getElementById('fNombre').value.trim();
+  const dni = document.getElementById('fDni').value.trim();
+  const tel = document.getElementById('fTel').value.trim();
+
+  if (!nombre||!dni||!tel) {
+    showToast('⚠️ Completá todos los campos obligatorios');
+    return;
+  }
+
+  let entregaTexto = '';
+  if (entregaTipo === 'retiro') {
+    entregaTexto = '🏪 Retiro en local\n📍 Bartolomé Mitre 2757, Galería Feria del Once, 1er piso, local 62';
+  } else {
+    const dir = document.getElementById('fDireccion').value.trim();
+    const loc = document.getElementById('fLocalidad').value.trim();
+    const prov = document.getElementById('fProvincia').value.trim();
+    const cp = document.getElementById('fCp').value.trim();
+    if (!dir||!loc||!prov||!cp) {
+      showToast('⚠️ Completá los datos de envío');
+      return;
+    }
+    entregaTexto = `🚚 Envío a domicilio\n📍 ${dir}, ${loc}, ${prov} (CP: ${cp})`;
+  }
+
+  const itemsTexto = carrito.map(i =>
+    `• ${i.nombre} | ${i.talle} | x${i.cantidad} | ${i.tipo==='curva'?'Por curva':i.tipo==='mayor'?'Por mayor':'Por menor'} | $${fmt(i.precio)}`
+  ).join('\n');
+
+  const totalPrecio = carrito.reduce((a,i)=>a+i.precio,0);
+  const tipo = calcPrecioTipo();
+  const tipoTexto = tipo==='mayor'?'Por mayor':'Por menor';
+
+  const msg = `¡Hola MarDisfraces! 👋 Quiero consultar disponibilidad
+
+👤 *Datos del cliente:*
+Nombre: ${nombre}
+DNI: ${dni}
+Teléfono: ${tel}
+
+📦 *Entrega:*
+${entregaTexto}
+
+🛒 *Mi consulta:*
+${itemsTexto}
+
+💰 *Total estimado: $${fmt(totalPrecio)}* (${tipoTexto})
+
+¿Tienen disponibilidad? 😊`;
+
+  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  window.open(url, '_blank');
+}
+
+// =====================
+// UTILS
+// =====================
+function fmt(n) {
+  return Number(n).toLocaleString('es-AR');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// =====================
+// LOGO
+// =====================
+// Usar logo local si está disponible, sino texto
+document.getElementById('logoImg').onerror = function() {
+  this.style.display = 'none';
+  const logo = document.createElement('span');
+  logo.style.cssText = 'font-family:Fredoka One,cursive;font-size:22px;color:#fff;letter-spacing:1px;';
+  logo.textContent = '🎭 MarDisfraces';
+  this.parentNode.appendChild(logo);
+};
+// Para usar tu logo real, poné la ruta: document.getElementById('logoImg').src = 'logo.png';
+document.getElementById('logoImg').src = 'logo.png';
+
+// =====================
+// INIT
+// =====================
+cargarDatos();
+</script>
+</body>
+</html>
